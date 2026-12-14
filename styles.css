@@ -1,0 +1,272 @@
+/* ==========================================================
+   Faculty website styles: Dr. Thiriveedi Sunitha
+   Plain CSS, no frameworks.
+
+   HOW TO EDIT
+   - Colours and fonts: change the variables in :root below.
+   - Page width: change --page-width.
+   - Placeholder style: the ".ph" rule near the bottom.
+   ========================================================== */
+
+:root {
+  /* Colours */
+  --paper: #f7f8fa;        /* page background */
+  --paper-alt: #eceff4;    /* alternate section background */
+  --ink: #17233b;          /* main text and headings */
+  --ink-soft: #46526b;     /* secondary text */
+  --accent: #1d6b73;       /* links and markers (teal) */
+  --accent-dark: #14505a;  /* link hover */
+  --rule: #d3d9e3;         /* borders and dividers */
+  --grid: #dde3ec;         /* graph-paper lines in the Home section */
+  --ph-text: #7a4e00;      /* placeholder text */
+  --ph-bg: #fff6df;        /* placeholder background */
+
+  /* Fonts (web fonts load from index.html; fallbacks follow) */
+  --serif: "Spectral", Georgia, "Times New Roman", serif;
+  --sans: "Public Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --page-width: 62rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;  /* keeps headings clear of the sticky header */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.wrap {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ---------- Links ---------- */
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:hover { color: var(--accent-dark); }
+a:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Headings ---------- */
+h1, h2, h3 { font-family: var(--serif); line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 600; letter-spacing: -0.01em; }
+h2 {
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--ink);
+}
+h3 { font-size: 1.25rem; font-weight: 600; margin: 2rem 0 0.6rem; }
+p { margin: 0 0 1rem; }
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 3.5rem;
+}
+.brand {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+nav { margin-left: auto; min-width: 0; }
+nav ul {
+  display: flex;
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;          /* menu scrolls sideways on narrow phones */
+  scrollbar-width: none;
+}
+nav ul::-webkit-scrollbar { display: none; }
+nav a {
+  display: block;
+  padding: 0.5rem 0;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+nav a:hover { color: var(--ink); border-bottom-color: var(--accent); }
+
+/* ---------- Home ---------- */
+.hero {
+  padding: 4rem 0 4.5rem;
+  border-bottom: 1px solid var(--rule);
+  /* graph-paper background */
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.hero-text { background: var(--paper); padding: 1.5rem 1.5rem 1.5rem 0; }
+.role {
+  font-size: 1.5rem;
+  margin: 0.6rem 0 0.2rem;
+  color: var(--accent);
+}
+.affil { font-family: var(--sans); font-size: 1rem; color: var(--ink-soft); margin-bottom: 1.25rem; }
+.tagline { max-width: 34rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 0; }
+
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #fff;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  text-decoration: none;
+}
+.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+.btn-quiet { background: var(--paper); color: var(--ink); }
+.btn-quiet:hover { background: var(--ink); color: #fff; }
+
+.hero-side { background: var(--paper); padding: 1.25rem; border: 1px solid var(--rule); text-align: center; }
+.photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+  max-width: 15rem;
+  margin: 0 auto 1.25rem;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.motif {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  color: var(--accent);
+  margin: 0;
+  line-height: 1.1;
+}
+.motif-note { font-family: var(--sans); font-size: 0.8rem; color: var(--ink-soft); margin: 0.5rem 0 0; }
+
+/* ---------- Sections ---------- */
+section { padding: 3.5rem 0; }
+section.alt { background: var(--paper-alt); }
+.hero { padding: 4rem 0 4.5rem; }  /* keeps hero spacing above the generic "section" rule */
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+.cols > div > h3:first-child { margin-top: 0; }
+
+ul.plain { margin: 0 0 1rem; padding-left: 1.25rem; }
+ul.plain li { margin-bottom: 0.45rem; padding-left: 0.2rem; }
+ul.plain li::marker { color: var(--accent); }
+
+/* ---------- Tables ---------- */
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+th, td { text-align: left; padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--sans); font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); border-bottom: 2px solid var(--ink); }
+td:first-child { font-weight: 600; white-space: nowrap; }
+
+/* ---------- Teaching timeline (a true time sequence) ---------- */
+.timeline { list-style: none; margin: 0 0 1rem; padding: 0 0 0 1.25rem; border-left: 2px solid var(--rule); }
+.timeline li { position: relative; margin-bottom: 1.1rem; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -1.7rem;
+  top: 0.55rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  background: var(--accent);
+  border-radius: 50%;
+}
+.when { display: block; font-family: var(--sans); font-size: 0.85rem; font-weight: 600; color: var(--ink-soft); }
+.what { display: block; }
+
+/* ---------- Publications ---------- */
+.pubs { list-style: none; margin: 0 0 1rem; padding: 0; }
+.pub { padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+.pub:first-child { border-top: 1px solid var(--rule); }
+.pub .title { font-weight: 600; margin: 0 0 0.25rem; }
+.pub .meta { font-family: var(--sans); font-size: 0.9rem; color: var(--ink-soft); margin: 0; line-height: 1.55; }
+
+/* ---------- Academic projects ---------- */
+.project-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
+.project { border-top: 3px solid var(--accent); padding-top: 0.75rem; }
+.project h3 { margin-top: 0; }
+.project .link { font-family: var(--sans); font-size: 0.9rem; margin: 0; }
+
+/* ---------- Contact ---------- */
+.contact { display: grid; grid-template-columns: 8rem 1fr; gap: 0.75rem 1.5rem; margin: 0; }
+.contact dt { font-family: var(--sans); font-weight: 600; font-size: 0.9rem; color: var(--ink-soft); padding-top: 0.2rem; }
+.contact dd { margin: 0; }
+
+/* ---------- Footer ---------- */
+.site-footer { padding: 2rem 0; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.85rem; color: var(--ink-soft); }
+.site-footer p { margin: 0 0 0.4rem; }
+
+/* ---------- Placeholders (anything the CV did not provide) ----------
+   Remove class="ph" from the element in index.html once you fill it in. */
+.ph {
+  color: var(--ph-text);
+  background: var(--ph-bg);
+  outline: 1px dashed var(--ph-text);
+  outline-offset: 1px;
+}
+a.ph { color: var(--ph-text); }
+
+/* ---------- Tablets and phones ---------- */
+@media (max-width: 52rem) {
+  .hero-grid, .cols { grid-template-columns: 1fr; }
+  .hero-text { padding-right: 0; }
+  .project-list { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 38rem) {
+  body { font-size: 1.05rem; }
+  .header-inner { flex-direction: column; align-items: stretch; gap: 0; padding-top: 0.5rem; }
+  nav { margin-left: 0; }
+  .hero { padding: 2.5rem 0 3rem; }
+  section { padding: 2.5rem 0; }
+  .contact { grid-template-columns: 1fr; gap: 0.1rem; }
+  .contact dd { margin-bottom: 0.9rem; }
+  td:first-child { white-space: normal; }
+}
